@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Inter, Oswald } from "next/font/google";
 import "./globals.css";
 import Cabecalho from "@/components/Cabecalho";
 import JsonLd from "@/components/JsonLd";
 import Rodape from "@/components/Rodape";
 import { SITE_URL, autor } from "@/lib/livros";
 
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
+const oswald = Oswald({ subsets: ["latin"], variable: "--font-oswald" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
@@ -16,27 +16,28 @@ export const metadata: Metadata = {
     template: "%s | Diego Vinicius",
   },
   description:
-    "Site oficial do escritor Diego Vinicius. Conheça os livros e compre direto com o autor.",
+    "Site oficial do escritor Diego Vinicius, autor de “Despertar para uma vida extraordinária”. Compre direto com o autor.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "pt_BR",
     siteName: "Diego Vinicius | Escritor",
     url: SITE_URL,
+    images: [{ url: "/livro-despertar.jpg", width: 960, height: 1280 }],
   },
   twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${fraunces.variable} ${inter.variable}`}>
+    <html lang="pt-BR" className={`${oswald.variable} ${inter.variable}`}>
       <body>
         <JsonLd
           data={{
             "@context": "https://schema.org",
             "@graph": [
               { "@type": "WebSite", name: "Diego Vinicius | Escritor", url: SITE_URL, inLanguage: "pt-BR" },
-              { "@type": "Person", name: autor.nome, url: SITE_URL },
+              { "@type": "Person", name: autor.nome, url: SITE_URL, image: `${SITE_URL}${autor.foto}` },
             ],
           }}
         />

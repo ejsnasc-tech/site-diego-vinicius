@@ -3,28 +3,29 @@ import { autor } from "@/lib/livros";
 
 export default function Cabecalho() {
   return (
-    <>
-      <div className="bg-noite px-5 py-2 text-center text-xs text-papel sm:text-sm">
-        Compre direto com o autor · Pix e cartão · E-book com entrega imediata
-      </div>
-      <header className="sticky top-0 z-30 border-b border-linha bg-papel/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
-          <Link href="/" className="font-serif text-lg font-semibold tracking-tight sm:text-xl">
-            {autor.nome}
+    <header className="sticky top-0 z-30 border-b border-linha bg-white/95 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
+        <Link href="/" className="font-display text-xl uppercase tracking-wide">
+          {autor.nome}
+        </Link>
+        <nav aria-label="Principal" className="flex items-center gap-4 text-sm sm:gap-7">
+          <Link href="/#livros" className="hidden text-tinta-2 transition hover:text-destaque sm:inline">
+            Livros
           </Link>
-          <nav aria-label="Principal" className="flex items-center gap-4 text-sm sm:gap-8">
-            <Link href="/#livros" className="text-tinta-2 transition hover:text-destaque">
-              Livros
-            </Link>
-            <Link href="/sobre" className="text-tinta-2 transition hover:text-destaque">
-              Sobre
-            </Link>
-            <Link href="/contato" className="text-tinta-2 transition hover:text-destaque">
-              Contato
-            </Link>
-          </nav>
-        </div>
-      </header>
-    </>
+          <Link href="/sobre" className="text-tinta-2 transition hover:text-destaque">
+            Sobre
+          </Link>
+          <Link href="/contato" className="text-tinta-2 transition hover:text-destaque">
+            Contato
+          </Link>
+          <Link
+            href="/livros/despertar-para-uma-vida-extraordinaria"
+            className="rounded-full bg-sol px-4 py-2 font-semibold text-noite transition hover:bg-sol-2"
+          >
+            Comprar
+          </Link>
+        </nav>
+      </div>
+    </header>
   );
 }

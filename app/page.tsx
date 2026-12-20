@@ -4,125 +4,131 @@ import { autor, brl, faq, livros, menorPreco, nomeFormato } from "@/lib/livros";
 
 const confianca = [
   { t: "Pix e cartão", d: "Pagamento seguro, direto com o autor" },
-  { t: "E-book na hora", d: "Link de download logo após o pagamento" },
-  { t: "Livro físico", d: "Enviado para todo o Brasil" },
+  { t: "Frete para todo o Brasil", d: "Calculado pelo CEP antes de pagar" },
+  { t: "Compra direta", d: "Você fala com quem escreveu o livro" },
 ];
 
 export default function Home() {
-  const destaque = livros.find((l) => l.destaque) ?? livros[0];
+  const destaque = livros[0];
 
   return (
     <>
-      {/* Hero */}
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 md:grid-cols-2 md:py-20">
-        <div>
-          <p className="mb-4 text-sm uppercase tracking-[0.25em] text-destaque">Escritor</p>
-          <h1 className="text-5xl font-semibold leading-[1.05] sm:text-6xl">{autor.chamada}</h1>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-tinta-2">
-            Romances e histórias de {autor.nome}. Compre direto com o autor e receba em casa ou
-            leia agora mesmo no e-book.
-          </p>
-
-          <div className="mt-8 max-w-md rounded-lg border border-borda/50 bg-white/60 p-4">
-            <p className="text-xs uppercase tracking-widest text-tinta-2">Lançamento</p>
-            <p className="mt-1 font-serif text-xl font-semibold">{destaque.titulo}</p>
-            <p className="mt-1 text-sm text-tinta-2">
-              {destaque.formatos.map((f) => `${nomeFormato(f.tipo)} ${brl(f.preco)}`).join(" · ")}
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
+      {/* Destaque: painel laranja, na cor do livro */}
+      <section className="mx-auto max-w-6xl px-5 pt-8">
+        <div className="grid items-center gap-8 overflow-hidden rounded-3xl bg-gradient-to-br from-sol-2 to-sol px-6 py-10 text-noite sm:px-12 md:grid-cols-[1.2fr_0.8fr] md:py-14">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.25em]">Novo livro</p>
+            <h1 className="mt-3 font-display text-5xl uppercase leading-[0.98] sm:text-6xl">
+              {destaque.titulo}
+            </h1>
+            <p className="mt-4 text-lg font-medium">por {autor.nome}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href={`/livros/${destaque.slug}`}
-                className="rounded-md bg-destaque px-6 py-3 font-semibold text-white transition hover:bg-destaque-2"
+                className="rounded-full bg-noite px-7 py-3 font-bold text-white transition hover:bg-noite-2"
               >
-                Comprar
+                Comprar agora
               </Link>
               <Link
-                href="/#livros"
-                className="rounded-md border border-borda px-6 py-3 font-semibold transition hover:border-destaque hover:text-destaque"
+                href="/#sobre"
+                className="rounded-full border-2 border-noite px-7 py-3 font-bold transition hover:bg-noite hover:text-white"
               >
-                Ver todos os livros
+                Conhecer o autor
               </Link>
             </div>
           </div>
-        </div>
-        <div className="mx-auto w-56 text-[1.1rem] sm:w-64 md:w-72">
-          <Capa livro={destaque} prioridade decorativa />
+          <div className="mx-auto w-60 sm:w-72">
+            <Capa
+              livro={destaque}
+              prioridade
+              decorativa
+              className="shadow-[0_24px_50px_-12px_rgba(28,10,3,0.55)]"
+            />
+          </div>
         </div>
       </section>
 
-      {/* Faixa de confiança */}
-      <section aria-label="Como funciona" className="border-y border-linha bg-papel-2">
-        <ul className="mx-auto grid max-w-6xl gap-6 px-5 py-8 sm:grid-cols-3">
+      {/* Vitrine de livros */}
+      <section id="livros" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-16">
+        <h2 className="font-display text-3xl uppercase">Livros</h2>
+        <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {livros.map((l) => {
+            const preco = menorPreco(l);
+            return (
+              <li key={l.slug} className="group flex flex-col">
+                <Link href={`/livros/${l.slug}`} className="block">
+                  <Capa
+                    livro={l}
+                    decorativa
+                    className="shadow-[0_12px_28px_-10px_rgba(28,10,3,0.45)] transition duration-300 group-hover:-translate-y-1"
+                  />
+                  <h3 className="mt-4 text-xl leading-tight group-hover:text-destaque">{l.titulo}</h3>
+                </Link>
+                <p className="mt-1 text-sm text-tinta-2">
+                  {l.formatos.map((f) => nomeFormato(f.tipo)).join(" · ")}
+                </p>
+                <p className="mt-2 text-lg font-bold">
+                  {preco !== undefined ? brl(preco) : <span className="text-tinta-2">Preço em breve</span>}
+                </p>
+                <Link
+                  href={`/livros/${l.slug}`}
+                  className="mt-3 inline-block self-start rounded-full bg-sol px-5 py-2 text-sm font-bold text-noite transition hover:bg-sol-2"
+                >
+                  Ver livro
+                </Link>
+              </li>
+            );
+          })}
+          <li className="flex min-h-48 items-center justify-center rounded-2xl border-2 border-dashed border-linha p-6 text-center text-sm text-tinta-2">
+            Novos títulos em breve
+          </li>
+        </ul>
+      </section>
+
+      {/* Confiança */}
+      <section aria-label="Como funciona" className="mx-auto mt-16 max-w-6xl px-5">
+        <ul className="grid gap-4 rounded-2xl bg-papel-2 p-6 sm:grid-cols-3">
           {confianca.map((c) => (
-            <li key={c.t} className="text-center sm:text-left">
-              <p className="font-serif text-lg font-semibold">{c.t}</p>
+            <li key={c.t}>
+              <p className="font-display text-lg uppercase">{c.t}</p>
               <p className="text-sm text-tinta-2">{c.d}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* Catálogo */}
-      <section id="livros" className="mx-auto max-w-6xl scroll-mt-28 px-5 pt-16">
-        <div className="mb-10 flex items-end justify-between border-b border-linha pb-4">
-          <h2 className="text-3xl font-semibold">Livros</h2>
-          <span className="text-sm text-tinta-2">{livros.length} títulos</span>
-        </div>
-        <ul className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
-          {livros.map((l) => (
-            <li key={l.slug} className="flex flex-col">
-              <Link href={`/livros/${l.slug}`} className="group block">
-                <div className="mx-auto w-48 text-[0.9rem] transition duration-300 group-hover:-translate-y-1">
-                  <Capa livro={l} decorativa />
-                </div>
-                <h3 className="mt-5 text-xl font-semibold group-hover:text-destaque">{l.titulo}</h3>
-              </Link>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {l.formatos.map((f) => (
-                  <span
-                    key={f.tipo}
-                    className="rounded-full border border-borda/60 px-2.5 py-0.5 text-xs text-tinta-2"
-                  >
-                    {nomeFormato(f.tipo)}
-                  </span>
-                ))}
-              </div>
-              <p className="mt-3 line-clamp-2 text-sm text-tinta-2">{l.sinopse}</p>
-              <div className="mt-4 flex items-center justify-between">
-                <p className="text-sm font-semibold text-destaque">a partir de {brl(menorPreco(l))}</p>
-                <Link
-                  href={`/livros/${l.slug}`}
-                  className="rounded-md bg-destaque px-4 py-2 text-sm font-semibold text-white transition hover:bg-destaque-2"
-                >
-                  Ver livro
-                </Link>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {/* Autor + história + sinopse (parte de baixo) */}
+      <section id="sobre" className="mt-20 scroll-mt-20 bg-noite text-papel">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-[0.8fr_1.2fr] md:py-20">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={autor.foto}
+            alt={`Retrato de ${autor.nome}`}
+            width={900}
+            height={1600}
+            loading="lazy"
+            className="mx-auto aspect-[3/4] w-full max-w-sm rounded-2xl object-cover object-[50%_45%]"
+          />
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-sol">O autor</p>
+            <h2 className="mt-2 font-display text-4xl uppercase sm:text-5xl">{autor.nome}</h2>
+            <p className="mt-5 text-lg leading-relaxed text-papel/85">{autor.bio}</p>
 
-      {/* Sobre */}
-      <section className="mx-auto mt-24 grid max-w-5xl items-center gap-10 px-5 md:grid-cols-[14rem_1fr]">
-        <div
-          role="img"
-          aria-label="Foto do autor (a ser adicionada)"
-          className="mx-auto flex aspect-square w-48 items-center justify-center rounded-full bg-papel-2 text-center text-sm text-tinta-2 md:w-full"
-        >
-          Foto do autor
-        </div>
-        <div>
-          <h2 className="text-3xl font-semibold">Sobre o autor</h2>
-          <p className="mt-4 text-lg leading-relaxed text-tinta-2">{autor.bio}</p>
-          <Link href="/sobre" className="mt-4 inline-block font-semibold text-destaque hover:underline">
-            Ler mais →
-          </Link>
+            <h3 className="mt-10 font-display text-2xl uppercase text-sol">Sobre o livro</h3>
+            <p className="mt-3 text-lg leading-relaxed text-papel/85">{destaque.sinopse}</p>
+            <Link
+              href={`/livros/${destaque.slug}`}
+              className="mt-6 inline-block rounded-full bg-sol px-7 py-3 font-bold text-noite transition hover:bg-sol-2"
+            >
+              Comprar o livro
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto mt-24 max-w-3xl px-5">
-        <h2 className="text-3xl font-semibold">Perguntas frequentes</h2>
+      <section className="mx-auto mt-20 max-w-3xl px-5">
+        <h2 className="font-display text-3xl uppercase">Perguntas frequentes</h2>
         <div className="mt-6 divide-y divide-linha border-y border-linha">
           {faq.map((f) => (
             <details key={f.p} className="group py-4">
@@ -138,9 +144,9 @@ export default function Home() {
       </section>
 
       {/* Newsletter */}
-      <section className="mx-auto mt-20 max-w-3xl rounded-lg bg-papel-2 px-6 py-10 text-center">
-        <h2 className="text-2xl font-semibold">Receba novidades</h2>
-        <p className="mt-2 text-tinta-2">Lançamentos, trechos inéditos e promoções.</p>
+      <section className="mx-auto my-20 max-w-3xl rounded-2xl bg-papel-2 px-6 py-10 text-center">
+        <h2 className="font-display text-2xl uppercase">Receba novidades</h2>
+        <p className="mt-2 text-tinta-2">Lançamentos e promoções do autor.</p>
         <form
           action={`mailto:${autor.email}`}
           method="post"
@@ -156,9 +162,9 @@ export default function Home() {
             type="email"
             required
             placeholder="seu@email.com"
-            className="flex-1 rounded-md border border-borda bg-white px-4 py-3 focus:border-destaque"
+            className="flex-1 rounded-full border border-borda bg-white px-5 py-3 focus:border-destaque"
           />
-          <button className="rounded-md bg-noite px-6 py-3 font-semibold text-papel transition hover:bg-destaque">
+          <button className="rounded-full bg-noite px-6 py-3 font-bold text-white transition hover:bg-noite-2">
             Quero receber
           </button>
         </form>

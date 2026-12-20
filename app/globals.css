@@ -1,16 +1,20 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-papel: #f7f1e6;
-  --color-papel-2: #efe6d4;
-  --color-tinta: #231a14;
-  --color-tinta-2: #5c4d41;
-  --color-destaque: #9a4a22;
-  --color-destaque-2: #7a3a1a;
-  --color-linha: #d9cdb6;
-  --color-borda: #8a7b66;
-  --color-noite: #1f1812;
-  --font-serif: var(--font-fraunces), Georgia, serif;
+  /* Cores tiradas do livro (laranja) e do retrato (marrom-ferrugem) */
+  --color-papel: #ffffff;
+  --color-papel-2: #fff4e6;
+  --color-tinta: #2a1408;
+  --color-tinta-2: #5a3d2b;
+  --color-destaque: #b8500a; /* laranja escuro, para texto sobre fundo claro */
+  --color-destaque-2: #8f3c06;
+  --color-sol: #f28a1a; /* laranja do livro, para fundos escuros e botões */
+  --color-sol-2: #ffa43d;
+  --color-linha: #efd5b8;
+  --color-borda: #8a6a50;
+  --color-noite: #1c0a03;
+  --color-noite-2: #2c1206;
+  --font-display: var(--font-oswald), Impact, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
@@ -28,16 +32,16 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-serif);
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-destaque-2);
+  outline: 3px solid var(--color-sol-2);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: var(--color-destaque);
-  color: #fff;
+  background: var(--color-sol);
+  color: var(--color-noite);
 }
