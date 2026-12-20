@@ -6,11 +6,10 @@ compatibility_flags = ["nodejs_compat"]
 main = ".open-next/worker.js"
 assets = { directory = ".open-next/assets", binding = "ASSETS" }
 
-# Depois de colocar o dominio na Cloudflare, descomente:
-# routes = [
-#   { pattern = "escritordiegovinicius.com.br", custom_domain = true },
-#   { pattern = "www.escritordiegovinicius.com.br", custom_domain = true }
-# ]
+routes = [
+  { pattern = "escritordiegovinicius.com.br", custom_domain = true },
+  { pattern = "www.escritordiegovinicius.com.br", custom_domain = true }
+]
 
 [observability]
 enabled = true
