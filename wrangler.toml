@@ -1,0 +1,16 @@
+name = "site-diego-vinicius"
+account_id = "4486f5377d83216c279533b9c55905fc"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+main = ".open-next/worker.js"
+assets = { directory = ".open-next/assets", binding = "ASSETS" }
+
+# Depois de colocar o dominio na Cloudflare, descomente:
+# routes = [
+#   { pattern = "escritordiegovinicius.com.br", custom_domain = true },
+#   { pattern = "www.escritordiegovinicius.com.br", custom_domain = true }
+# ]
+
+[observability]
+enabled = true
