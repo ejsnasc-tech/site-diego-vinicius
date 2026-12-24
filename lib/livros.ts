@@ -31,7 +31,7 @@ export const livros: Livro[] = [
     // TODO(Diego): trocar pela sinopse oficial
     sinopse:
       "Um convite para acordar para o que realmente importa e transformar a rotina em uma vida extraordinária.",
-    formatos: [{ tipo: "fisico" }],
+    formatos: [{ tipo: "fisico", preco: 24.99 }],
     imagem: "/livro-despertar.jpg",
     linkCompra: "https://pag.ae/82ttQbYzr", // link de pagamento PagBank
   },
