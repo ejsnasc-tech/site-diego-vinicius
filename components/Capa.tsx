@@ -17,11 +17,11 @@ export default function Capa({
     <img
       src={livro.imagem}
       alt={decorativa ? "" : `Livro ${livro.titulo}, de Diego Vinicius`}
-      width={960}
-      height={1280}
+      width={900}
+      height={1300}
       loading={prioridade ? "eager" : "lazy"}
       fetchPriority={prioridade ? "high" : "auto"}
-      className={`aspect-[3/4] w-full rounded-2xl object-cover ${className}`}
+      className={`aspect-[9/13] w-full rounded-2xl object-cover shadow-xl ${className}`}
     />
   );
 }

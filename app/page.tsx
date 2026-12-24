@@ -13,9 +13,9 @@ export default function Home() {
 
   return (
     <>
-      {/* Destaque: painel laranja, na cor do livro */}
+      {/* Destaque: painel creme, para a capa laranja do livro se destacar */}
       <section className="mx-auto max-w-6xl px-5 pt-8">
-        <div className="grid items-center gap-8 overflow-hidden rounded-3xl bg-gradient-to-br from-sol-2 to-sol px-6 py-10 text-noite sm:px-12 md:grid-cols-[1.2fr_0.8fr] md:py-14">
+        <div className="grid items-center gap-8 overflow-hidden rounded-3xl border border-linha bg-papel-2 px-6 py-10 text-noite sm:px-12 md:grid-cols-[1.2fr_0.8fr] md:py-14">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.25em]">Novo livro</p>
             <h1 className="mt-3 font-display text-5xl uppercase leading-[0.98] sm:text-6xl">
