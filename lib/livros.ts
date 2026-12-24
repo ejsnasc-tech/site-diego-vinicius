@@ -70,6 +70,8 @@ export const autor = {
   email: "contato@escritordiegovinicius.com.br",
   /** Usuário do Instagram, sem o @ (ex.: "diegovinicius"). Vazio = não aparece no site. */
   instagram: "escritordiegovinicius",
+  /** Link da página do Facebook. Vazio = não aparece no site. */
+  facebook: "https://www.facebook.com/share/1JvqKHj4Bh/",
   /** WhatsApp só com números, com 55 + DDD (ex.: "5579999999999"). Vazio = não aparece no site. */
   whatsapp: "",
 };

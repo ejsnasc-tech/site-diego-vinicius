@@ -45,6 +45,20 @@ export default function Rodape() {
                 </svg>
               </a>
             )}
+            {autor.facebook && (
+              <a
+                href={autor.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                title="Facebook"
+                className={icone}
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+                  <path d="M14 8h2.2V4.5H13.5C11 4.5 9.5 6 9.5 8.5V11H7v3.5h2.5V21H13v-6.5h2.6l.4-3.5h-3V8.9c0-.6.3-.9 1-.9z" />
+                </svg>
+              </a>
+            )}
             {autor.whatsapp && (
               <a
                 href={`https://wa.me/${autor.whatsapp}?text=${encodeURIComponent("Olá, Diego! Vim pelo seu site.")}`}
