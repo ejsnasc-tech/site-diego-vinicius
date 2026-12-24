@@ -23,12 +23,23 @@ export default function Home() {
             </h1>
             <p className="mt-4 text-lg font-medium">por {autor.nome}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                href={`/livros/${destaque.slug}`}
-                className="rounded-full bg-noite px-7 py-3 font-bold text-white transition hover:bg-noite-2"
-              >
-                Comprar agora
-              </Link>
+              {destaque.linkCompra ? (
+                <a
+                  href={destaque.linkCompra}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-noite px-7 py-3 font-bold text-white transition hover:bg-noite-2"
+                >
+                  Comprar agora
+                </a>
+              ) : (
+                <Link
+                  href={`/livros/${destaque.slug}`}
+                  className="rounded-full bg-noite px-7 py-3 font-bold text-white transition hover:bg-noite-2"
+                >
+                  Comprar agora
+                </Link>
+              )}
               <Link
                 href="/#sobre"
                 className="rounded-full border-2 border-noite px-7 py-3 font-bold transition hover:bg-noite hover:text-white"

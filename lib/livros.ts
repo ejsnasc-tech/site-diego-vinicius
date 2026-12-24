@@ -33,6 +33,7 @@ export const livros: Livro[] = [
       "Um convite para acordar para o que realmente importa e transformar a rotina em uma vida extraordinária.",
     formatos: [{ tipo: "fisico" }],
     imagem: "/livro-despertar.jpg",
+    linkCompra: "https://pag.ae/82ttQbYzr", // link de pagamento PagBank
   },
 ];
 

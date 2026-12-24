@@ -24,6 +24,8 @@ export default function BotaoCompra({ livro, escuro = false }: { livro: Livro; e
           {livro.linkCompra ? (
             <a
               href={livro.linkCompra}
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full bg-sol px-6 py-2.5 text-sm font-bold text-noite transition hover:bg-sol-2"
             >
               Comprar
