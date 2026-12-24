@@ -113,15 +113,6 @@ export default function Home() {
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-sol">O autor</p>
             <h2 className="mt-2 font-display text-4xl uppercase sm:text-5xl">{autor.nome}</h2>
             <p className="mt-5 text-lg leading-relaxed text-papel/85">{autor.bio}</p>
-
-            <h3 className="mt-10 font-display text-2xl uppercase text-sol">Sobre o livro</h3>
-            <p className="mt-3 text-lg leading-relaxed text-papel/85">{destaque.sinopse}</p>
-            <Link
-              href={`/livros/${destaque.slug}`}
-              className="mt-6 inline-block rounded-full bg-sol px-7 py-3 font-bold text-noite transition hover:bg-sol-2"
-            >
-              Comprar o livro
-            </Link>
           </div>
         </div>
       </section>
