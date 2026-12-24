@@ -68,7 +68,10 @@ export const autor = {
   bio: "Diego Vinicius, 36 anos, é natural da cidade de Estância/SE. Historiador por formação, Filósofo por vocação e Poeta por descuido. Palestrante e autor dos livros: 100 Poemas Para Uma Pessoa Só (2014), Tão à Flor Da Pele (2016), Te Fiz Uma Oração De Amor (2017), Luz Do Bem (2018), Ainda É Cedo, Amor (2019), 1 Milhão De Motivos Para Ser Feliz (2020), 1 Milhão De Motivos Para Ser Grato (2021), 1 Milhão De Motivos Para Ter Fé (2022), 365 Dias De Uma Vida Com Propósito (2023), É Sobre Amar a Vida e Ressignificar o Mundo (2024) e Despertar para uma Vida Extraordinária (2026).",
   foto: "/diego.jpg",
   email: "contato@escritordiegovinicius.com.br",
-  instagram: "",
+  /** Usuário do Instagram, sem o @ (ex.: "diegovinicius"). Vazio = não aparece no site. */
+  instagram: "escritordiegovinicius",
+  /** WhatsApp só com números, com 55 + DDD (ex.: "5579999999999"). Vazio = não aparece no site. */
+  whatsapp: "",
 };
 
 export const faq = [

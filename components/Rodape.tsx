@@ -21,11 +21,37 @@ export default function Rodape() {
         </div>
         <div>
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-sol">Fale comigo</p>
-          <p className="text-sm">
-            <a href={`mailto:${autor.email}`} className={link}>
-              {autor.email}
-            </a>
-          </p>
+          <ul className="space-y-2 text-sm">
+            {autor.instagram && (
+              <li>
+                <a
+                  href={`https://instagram.com/${autor.instagram}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={link}
+                >
+                  Instagram @{autor.instagram}
+                </a>
+              </li>
+            )}
+            {autor.whatsapp && (
+              <li>
+                <a
+                  href={`https://wa.me/${autor.whatsapp}?text=${encodeURIComponent("Olá, Diego! Vim pelo seu site.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={link}
+                >
+                  WhatsApp
+                </a>
+              </li>
+            )}
+            <li>
+              <a href={`mailto:${autor.email}`} className={link}>
+                {autor.email}
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
       <div className="border-t border-white/10 px-5 py-5 text-center text-xs text-papel/60">
