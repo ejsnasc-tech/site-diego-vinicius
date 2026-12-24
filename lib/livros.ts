@@ -35,6 +35,24 @@ export const livros: Livro[] = [
     imagem: "/livro-despertar-capa.jpg",
     linkCompra: "https://pag.ae/82ttQbYzr", // link de pagamento PagBank
   },
+  // Livros anteriores: ainda não estão à venda no site (sem linkCompra = "Em breve").
+  // TODO(Diego): sinopse, preço e link de compra quando voltarem a ser vendidos.
+  {
+    slug: "e-sobre-amar-a-vida-e-ressignificar-o-mundo",
+    titulo: "É sobre amar a vida e ressignificar o mundo",
+    sinopse: "Livro de Diego Vinicius, publicado em 2024. Em breve disponível para compra neste site.",
+    ano: 2024,
+    formatos: [{ tipo: "fisico" }],
+    imagem: "/livro-sobre-amar-a-vida-capa.jpg",
+  },
+  {
+    slug: "365-dias-de-uma-vida-com-proposito",
+    titulo: "365 dias de uma vida com propósito",
+    sinopse: "Livro de Diego Vinicius, publicado em 2023. Em breve disponível para compra neste site.",
+    ano: 2023,
+    formatos: [{ tipo: "fisico" }],
+    imagem: "/livro-365-dias-capa.jpg",
+  },
 ];
 
 export const autor = {

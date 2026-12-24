@@ -79,7 +79,13 @@ export default function Home() {
                   {l.formatos.map((f) => nomeFormato(f.tipo)).join(" · ")}
                 </p>
                 <p className="mt-2 text-lg font-bold">
-                  {preco !== undefined ? brl(preco) : <span className="text-tinta-2">Preço em breve</span>}
+                  {!l.linkCompra ? (
+                    <span className="text-tinta-2">Em breve</span>
+                  ) : preco !== undefined ? (
+                    brl(preco)
+                  ) : (
+                    <span className="text-tinta-2">Preço em breve</span>
+                  )}
                 </p>
                 <Link
                   href={`/livros/${l.slug}`}

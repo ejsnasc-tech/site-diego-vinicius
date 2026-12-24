@@ -18,7 +18,7 @@ export default function BotaoCompra({ livro, escuro = false }: { livro: Livro; e
           <div>
             <p className="font-medium">{nomeFormato(f.tipo)}</p>
             <p className={`text-lg font-bold ${escuro ? "text-sol" : "text-destaque"}`}>
-              {f.preco !== undefined ? brl(f.preco) : "Preço em breve"}
+              {!livro.linkCompra ? "Em breve" : f.preco !== undefined ? brl(f.preco) : "Preço em breve"}
             </p>
           </div>
           {livro.linkCompra ? (

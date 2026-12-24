@@ -21,7 +21,7 @@ export default function Capa({
       height={1300}
       loading={prioridade ? "eager" : "lazy"}
       fetchPriority={prioridade ? "high" : "auto"}
-      className={`aspect-[9/13] w-full rounded-2xl object-cover shadow-xl ${className}`}
+      className={`aspect-[9/13] w-full rounded-2xl object-cover shadow-xl ring-1 ring-black/10 ${className}`}
     />
   );
 }
