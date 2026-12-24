@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Capa from "@/components/Capa";
+import Carrossel from "@/components/Carrossel";
 import { autor, brl, faq, livros, menorPreco, nomeFormato } from "@/lib/livros";
 
 const confianca = [
@@ -49,12 +50,40 @@ export default function Home() {
             </div>
           </div>
           <div className="mx-auto w-60 sm:w-72">
-            <Capa
-              livro={destaque}
-              prioridade
-              decorativa
-              className="shadow-[0_24px_50px_-12px_rgba(28,10,3,0.55)]"
-            />
+            <Carrossel rotulo={`Capa e páginas de ${destaque.titulo}`}>
+              <Capa
+                livro={destaque}
+                prioridade
+                decorativa
+                className="shadow-lg"
+              />
+              {(destaque.amostras ?? []).map((a, k) =>
+                a.tipo === "imagem" ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={k}
+                    src={a.src}
+                    alt={a.alt}
+                    width={900}
+                    height={1300}
+                    loading="lazy"
+                    className="aspect-[9/13] w-full rounded-2xl object-cover shadow-lg ring-1 ring-black/10"
+                  />
+                ) : (
+                  <figure
+                    key={k}
+                    className="flex aspect-[9/13] w-full flex-col justify-center rounded-2xl bg-white p-6 shadow-lg ring-1 ring-black/10"
+                  >
+                    <blockquote className="whitespace-pre-line text-base leading-relaxed text-tinta sm:text-lg">
+                      {a.texto}
+                    </blockquote>
+                    <figcaption className="mt-4 text-sm font-semibold text-destaque">
+                      {a.fonte ?? `${autor.nome}, ${destaque.titulo}`}
+                    </figcaption>
+                  </figure>
+                ),
+              )}
+            </Carrossel>
           </div>
         </div>
       </section>

@@ -3,7 +3,14 @@
 
 export type Formato = "fisico" | "ebook";
 
+/** Página/trecho do livro que passa no carrossel do destaque (depois da capa). */
+export type Amostra =
+  | { tipo: "imagem"; src: string; alt: string }
+  | { tipo: "texto"; texto: string; fonte?: string };
+
 export type Livro = {
+  /** Páginas ou trechos do livro, mostrados depois da capa no destaque da home */
+  amostras?: Amostra[];
   slug: string;
   titulo: string;
   subtitulo?: string;
